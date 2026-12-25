@@ -7,6 +7,7 @@ import { FaRegTrashCan } from "react-icons/fa6";
 import { IoSettingsOutline } from "react-icons/io5";
 
 const GOOGLE_CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
   "540014946000-43qnhms27eobeqi3p9a04ttcacar6f43.apps.googleusercontent.com";
 const REDIRECT_URI =
   import.meta.env.VITE_REDIRECT_URI || "http://localhost:5173/auth/callback";
