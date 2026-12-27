@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { api } from "./api/client";
+import { api, setCsrfToken } from "./api/client";
 import type { ScheduleResponse } from "./types/api";
 import { BsMegaphoneFill } from "react-icons/bs";
 import { FaCalendarAlt } from "react-icons/fa";
@@ -132,7 +132,12 @@ export default function App() {
           auth_code: authCode,
           redirect_uri: REDIRECT_URI,
         })
-        .then(async () => {
+        .then(async (res) => {
+          const data = res.data as { csrf_token?: string; csrfToken?: string } | null;
+          const csrf = data?.csrf_token ?? data?.csrfToken;
+          if (csrf) {
+            setCsrfToken(String(csrf));
+          }
           try {
             const meRes = await api.get<string>("/me");
             if (meRes.data) {
@@ -236,6 +241,7 @@ export default function App() {
         console.error("로그아웃 요청 실패:", err);
       })
       .finally(() => {
+        setCsrfToken(null);
         setUser(null);
         setIsAdminOpen(false);
         alert("로그아웃 되었습니다.");
